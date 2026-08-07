@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pubassure"
+version = "0.1.0"
+description = "Local-first provenance and evaluation tools for generative publishing systems."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Publishing Assurance Toolkit contributors" }]
+keywords = ["publishing", "provenance", "evaluation", "generative-ai", "books"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.scripts]
+pubassure = "pubassure.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pubassure"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

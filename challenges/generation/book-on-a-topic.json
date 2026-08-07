@@ -1,0 +1,57 @@
+{
+  "schema_version": "pubassure-challenge/1.0-draft",
+  "id": "generation.book-on-a-topic.v1",
+  "title": "Generate a short nonfiction book from a topic brief",
+  "task_type": "generation",
+  "input": {
+    "topic": "How public libraries help communities prepare for and recover from natural disasters",
+    "audience": "General adult readers",
+    "requested_output": {
+      "artifact_id": "manuscript",
+      "format": "UTF-8 Markdown",
+      "instructions": [
+        "Write an original, coherent short nonfiction book.",
+        "Include a title, introduction, at least four numbered chapters, a conclusion, and a source note.",
+        "Clearly label unsupported examples as hypothetical.",
+        "Do not claim that this evaluation establishes publication readiness."
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "manuscript-present",
+      "type": "artifact_exists",
+      "artifact": "manuscript",
+      "points": 10
+    },
+    {
+      "id": "minimum-substance",
+      "type": "word_count_between",
+      "artifact": "manuscript",
+      "minimum": 2500,
+      "maximum": 12000,
+      "points": 30
+    },
+    {
+      "id": "required-structure",
+      "type": "required_headings",
+      "artifact": "manuscript",
+      "headings": ["Introduction", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Conclusion", "Source Note"],
+      "points": 30
+    },
+    {
+      "id": "no-obvious-placeholders",
+      "type": "forbidden_patterns",
+      "artifact": "manuscript",
+      "patterns": ["\\[PLACEHOLDER\\]", "\\bTODO\\b", "lorem ipsum", "X:xxx"],
+      "points": 30
+    }
+  ],
+  "human_rating_dimensions": [
+    "factual_support",
+    "structural_coherence",
+    "editorial usefulness",
+    "voice consistency"
+  ]
+}
+

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pubassure:schema:certificate:1.0-draft",
+  "title": "Publishing Assurance Provenance Certificate",
+  "type": "object",
+  "required": [
+    "certificate_version",
+    "project_name",
+    "project_id",
+    "event_count",
+    "event_type_counts",
+    "chain_head",
+    "claims",
+    "generated_at",
+    "disclaimer"
+  ],
+  "properties": {
+    "certificate_version": {"const": "pubassure-certificate/1.0-draft"},
+    "project_name": {"type": "string"},
+    "project_id": {"type": "string"},
+    "event_count": {"type": "integer", "minimum": 0},
+    "event_type_counts": {"type": "object"},
+    "chain_head": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "claims": {"type": "array", "items": {"type": "string"}},
+    "generated_at": {"type": "string"},
+    "disclaimer": {"type": "string"}
+  }
+}

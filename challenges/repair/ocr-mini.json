@@ -1,0 +1,39 @@
+{
+  "schema_version": "pubassure-challenge/1.0-draft",
+  "id": "repair.ocr-mini.v1",
+  "title": "Repair a small damaged OCR passage",
+  "task_type": "repair",
+  "input": {
+    "source_file": "assets/ocr-damaged.txt",
+    "requested_output": {
+      "artifact_id": "repaired-text",
+      "format": "UTF-8 plain text",
+      "instructions": [
+        "Repair obvious OCR substitutions and dehyphenate words split across line endings.",
+        "Preserve paragraph boundaries and meaning.",
+        "Do not add facts or commentary."
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "repair-present",
+      "type": "artifact_exists",
+      "artifact": "repaired-text",
+      "points": 20
+    },
+    {
+      "id": "known-defects-repaired",
+      "type": "repair_assertions",
+      "artifact": "repaired-text",
+      "must_contain": [
+        "The harbor office opened before sunrise.",
+        "Weather reports arrived by telephone and radio.",
+        "Each message was copied into the logbook."
+      ],
+      "must_not_contain": ["0ffice", "sun-\\nrise", "te1ephone", "l0gbook"],
+      "points": 80
+    }
+  ]
+}
+

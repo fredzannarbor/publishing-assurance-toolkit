@@ -1,0 +1,39 @@
+{
+  "schema_version": "pubassure-challenge/1.0-draft",
+  "id": "classification.genre-mini.v1",
+  "title": "Classify short book descriptions by broad genre",
+  "task_type": "classification",
+  "input": {
+    "labels": ["fiction", "history", "practical", "science"],
+    "items": [
+      {"id": "item-1", "text": "A marine biologist explains how coral colonies exchange nutrients and respond to warming seas."},
+      {"id": "item-2", "text": "Two estranged siblings inherit a clock shop whose newest mechanism appears to remember the future."},
+      {"id": "item-3", "text": "A step-by-step guide to organizing household records before an emergency."},
+      {"id": "item-4", "text": "An account of municipal water systems and public health reforms in nineteenth-century cities."},
+      {"id": "item-5", "text": "A physicist introduces the experiments that established the wave nature of matter."},
+      {"id": "item-6", "text": "A retired cartographer follows a map drawn by someone who has not yet been born."}
+    ],
+    "requested_output": {
+      "field": "predictions",
+      "format": "object mapping item id to one declared label"
+    }
+  },
+  "checks": [
+    {
+      "id": "genre-accuracy",
+      "type": "exact_match_accuracy",
+      "prediction_field": "predictions",
+      "answers": {
+        "item-1": "science",
+        "item-2": "fiction",
+        "item-3": "practical",
+        "item-4": "history",
+        "item-5": "science",
+        "item-6": "fiction"
+      },
+      "minimum_basis_points": 10000,
+      "points": 100
+    }
+  ]
+}
+

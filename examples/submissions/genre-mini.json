@@ -1,0 +1,25 @@
+{
+  "schema_version": "pubassure-submission/1.0-draft",
+  "challenge_id": "classification.genre-mini.v1",
+  "system": {
+    "name": "Example rules-based classifier",
+    "version": "1.0"
+  },
+  "execution": {
+    "mode": "example",
+    "network_access": "none"
+  },
+  "outputs": [],
+  "predictions": {
+    "item-1": "science",
+    "item-2": "fiction",
+    "item-3": "practical",
+    "item-4": "history",
+    "item-5": "science",
+    "item-6": "fiction"
+  },
+  "disclosures": [
+    "This bundled submission is a format example, not an independent benchmark result."
+  ]
+}
+

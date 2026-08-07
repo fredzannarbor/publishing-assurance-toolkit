@@ -1,0 +1,23 @@
+{
+  "schema_version": "pubassure-submission/1.0-draft",
+  "challenge_id": "repair.ocr-mini.v1",
+  "system": {
+    "name": "Example OCR repair",
+    "version": "1.0"
+  },
+  "execution": {
+    "mode": "example",
+    "network_access": "none"
+  },
+  "outputs": [
+    {
+      "id": "repaired-text",
+      "path": "repaired.txt",
+      "media_type": "text/plain; charset=utf-8"
+    }
+  ],
+  "disclosures": [
+    "This bundled submission is a format example, not an independent benchmark result."
+  ]
+}
+
