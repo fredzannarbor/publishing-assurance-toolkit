@@ -22,10 +22,10 @@ dependencies = []
 
 [project.scripts]
 pubassure = "pubassure.cli:main"
+pubassure-mcp = "pubassure.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pubassure"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-

@@ -1,0 +1,13 @@
+{
+  "name": "publishing-assurance-toolkit",
+  "version": "0.1.0",
+  "description": "Creative provenance and generative publishing evaluation tools",
+  "mcpServers": {
+    "publishing-assurance": {
+      "httpUrl": "https://bigfivekiller.online/mcp",
+      "timeout": 60000,
+      "description": "Public publishing challenges and privacy-safe evaluation"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

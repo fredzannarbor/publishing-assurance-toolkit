@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "publishing-assurance": {
+      "type": "http",
+      "url": "https://bigfivekiller.online/mcp"
+    }
+  }
+}
+

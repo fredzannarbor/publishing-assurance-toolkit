@@ -1,0 +1,12 @@
+interface:
+  display_name: "Publishing Assurance"
+  short_description: "Provenance and publishing-system evaluation"
+  default_prompt: "Use $publishing-assurance to evaluate this publishing system and record its provenance."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "publishing-assurance"
+      description: "Public publishing challenges and privacy-safe evaluation tools"
+      transport: "streamable_http"
+      url: "https://bigfivekiller.online/mcp"
+

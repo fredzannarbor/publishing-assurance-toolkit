@@ -1,0 +1,59 @@
+--- scripts/b5k_reverse_proxy.py
++++ scripts/b5k_reverse_proxy.py
+@@ -125,5 +125,6 @@
+ # exhaustion (2026-04-24 outage).
+ UPSTREAM_TIMEOUT = 30.0  # seconds
++PUBASSURE_MCP_PORT = 8522
+ 
+ # Periodic stats logging — every 60s log connection count, fd count, RSS, and
+ # request counters so we can see the slope of any leak before it lockups.
+@@ -905,6 +906,39 @@
+         counter["in_flight"] = counter.get("in_flight", 1) - 1
+ 
+ 
++async def proxy_pubassure_mcp(request):
++    """Proxy the exact public MCP endpoint to the stateless assurance service."""
++    target = f"http://127.0.0.1:{PUBASSURE_MCP_PORT}{request.path_qs}"
++    headers = dict(request.headers)
++    headers.pop("Host", None)
++    body = await request.read()
++
++    session = request.app[CLIENT_SESSION_KEY]
++    try:
++        async with session.request(
++            method=request.method,
++            url=target,
++            headers=headers,
++            data=body,
++            allow_redirects=False,
++        ) as resp:
++            response_headers = dict(resp.headers)
++            for header in ("Transfer-Encoding", "Content-Encoding", "Content-Length"):
++                response_headers.pop(header, None)
++            response_headers["Strict-Transport-Security"] = HSTS_HEADER
++            return web.Response(
++                status=resp.status,
++                headers=response_headers,
++                body=await resp.read(),
++            )
++    except asyncio.TimeoutError:
++        logger.warning("pubassure MCP upstream timeout for %s", request.method)
++        return web.Response(status=502, text="MCP upstream timeout")
++    except aiohttp.ClientError as exc:
++        logger.warning("pubassure MCP upstream error: %s", exc)
++        return web.Response(status=502, text="MCP upstream error")
++
++
+ async def handle_request(request):
+     """Route request to static files or Streamlit proxy."""
+     # If the LB forwarded an HTTP request, redirect to HTTPS first.
+@@ -915,6 +949,9 @@
+ 
+     path = request.path
+ 
++    if path == "/mcp":
++        return await proxy_pubassure_mcp(request)
++
+     # Static file routes
+     if (
+         path == "/"

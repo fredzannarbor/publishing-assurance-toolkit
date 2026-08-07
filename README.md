@@ -52,6 +52,60 @@ The runner produces machine-readable JSON and a standalone HTML report. Human
 ratings can be added as disclosed observations; they are never silently mixed
 with deterministic measurements.
 
+## Three ways to use it
+
+### 1. Hosted MCP server
+
+Connect an MCP client to:
+
+```text
+https://bigfivekiller.online/mcp
+```
+
+The hosted service lists public challenges, returns evaluator-safe task inputs,
+scores inline public submissions, and verifies public or redacted provenance
+chains. It is stateless and retains no artifacts. Confidential work should stay
+local because nonretention does not make network transmission confidential.
+
+Claude Code configuration:
+
+```bash
+claude mcp add --transport http publishing-assurance https://bigfivekiller.online/mcp
+```
+
+The repository also contains `.mcp.json`, `gemini-extension.json`, and Codex
+skill metadata.
+
+### 2. Portable agent skill
+
+One canonical skill works across Codex, Claude, and Gemini:
+
+```bash
+python scripts/install_agent_skill.py codex
+python scripts/install_agent_skill.py claude
+python scripts/install_agent_skill.py gemini --scope project
+```
+
+Gemini CLI can install the repository as an extension, which bundles both the
+skill and hosted MCP configuration.
+
+### 3. Code and CLI
+
+Install the Python package and use `ChallengeRegistry`, `ProvenanceLedger`, the
+evaluation API, or the `pubassure` CLI directly. This is the preferred interface
+for unpublished or confidential material.
+
+```python
+from pubassure import ChallengeRegistry, ProvenanceLedger
+
+registry = ChallengeRegistry("challenges")
+print(registry.list_public())
+
+ledger = ProvenanceLedger("private-ledger", "project:example")
+```
+
+See [integration surfaces](docs/integration-surfaces.md) for complete examples.
+
 ## Quick start
 
 The package has no runtime dependencies.
@@ -62,6 +116,7 @@ python -m venv .venv
 pip install -e .
 
 pubassure challenge validate challenges/generation/book-on-a-topic.json
+pubassure challenge list
 pubassure score \
   --challenge challenges/classification/genre-mini.json \
   --submission examples/submissions/genre-mini.json \
@@ -85,7 +140,7 @@ pubassure run \
 ```
 
 See [the adapter contract](docs/adapter-contract.md), [architecture](docs/architecture.md),
-and [limitations](docs/limitations.md).
+[integration surfaces](docs/integration-surfaces.md), and [limitations](docs/limitations.md).
 
 ## Project status
 
@@ -98,4 +153,3 @@ declared conditions, not a certification of overall system quality.
 Apache-2.0 is the proposed license. The repository currently contains a
 short-form notice; insert the complete official license text before public
 release.
-

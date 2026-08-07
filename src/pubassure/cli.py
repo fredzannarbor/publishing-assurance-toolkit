@@ -9,6 +9,7 @@ import sys
 from typing import Sequence
 
 from .audit import scan_tree
+from .challenges import ChallengeRegistry
 from .evaluation import load_json, validate_challenge
 from .provenance import HUMAN_EVENT_TYPES, ProvenanceLedger
 from .runner import run_adapter, score_from_files
@@ -22,6 +23,11 @@ def _parser() -> argparse.ArgumentParser:
     challenge_commands = challenge.add_subparsers(dest="challenge_command", required=True)
     validate = challenge_commands.add_parser("validate", help="validate a challenge")
     validate.add_argument("path", type=Path)
+    list_challenges = challenge_commands.add_parser("list", help="list public challenges")
+    list_challenges.add_argument("--challenge-dir", type=Path)
+    show_challenge = challenge_commands.add_parser("show", help="show public challenge input")
+    show_challenge.add_argument("challenge_id")
+    show_challenge.add_argument("--challenge-dir", type=Path)
 
     score = commands.add_parser("score", help="score an existing submission")
     score.add_argument("--challenge", type=Path, required=True)
@@ -73,8 +79,17 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "challenge":
-        validate_challenge(load_json(args.path))
-        print(f"valid: {args.path}")
+        if args.challenge_command == "validate":
+            validate_challenge(load_json(args.path))
+            print(f"valid: {args.path}")
+            return 0
+        registry = ChallengeRegistry(args.challenge_dir)
+        value = (
+            registry.list_public()
+            if args.challenge_command == "list"
+            else registry.get_public(args.challenge_id)
+        )
+        print(json.dumps(value, ensure_ascii=False, indent=2))
         return 0
     if args.command == "score":
         report = score_from_files(args.challenge, args.submission, args.output)
@@ -132,4 +147,3 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

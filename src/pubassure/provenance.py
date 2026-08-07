@@ -142,6 +142,36 @@ def verify_events(events: Iterable[Mapping[str, Any]]) -> str | None:
     return previous
 
 
+def certificate_from_events(
+    events: Iterable[Mapping[str, Any]],
+    *,
+    public_project_name: str,
+    claims: list[str] | None = None,
+) -> dict[str, Any]:
+    """Summarize an already-loaded chain without requiring filesystem access."""
+    materialized = [dict(event) for event in events]
+    head = verify_events(materialized)
+    counts: dict[str, int] = {}
+    for event in materialized:
+        counts[event["event_type"]] = counts.get(event["event_type"], 0) + 1
+    project_ids = {event["project_id"] for event in materialized}
+    return {
+        "certificate_version": "pubassure-certificate/1.0-draft",
+        "project_name": public_project_name,
+        "project_id": next(iter(project_ids), "empty"),
+        "event_count": len(materialized),
+        "event_type_counts": counts,
+        "chain_head": head,
+        "claims": claims or [],
+        "generated_at": utc_now(),
+        "disclaimer": (
+            "This certificate summarizes a self-maintained evidence chain. "
+            "It does not establish identity, authorship, ownership, originality, "
+            "legal compliance, or third-party certification."
+        ),
+    }
+
+
 @contextmanager
 def _portable_lock(path: Path, timeout_seconds: int = 10) -> Iterator[None]:
     """Coordinate appenders using an adjacent, exclusive lock file."""
@@ -321,24 +351,6 @@ class ProvenanceLedger:
         claims: list[str] | None = None,
     ) -> dict[str, Any]:
         """Create a privacy-minimized public summary, not a legal attestation."""
-        events = self.events()
-        head = verify_events(events)
-        counts: dict[str, int] = {}
-        for event in events:
-            counts[event["event_type"]] = counts.get(event["event_type"], 0) + 1
-        return {
-            "certificate_version": "pubassure-certificate/1.0-draft",
-            "project_name": public_project_name,
-            "project_id": self.project_id,
-            "event_count": len(events),
-            "event_type_counts": counts,
-            "chain_head": head,
-            "claims": claims or [],
-            "generated_at": utc_now(),
-            "disclaimer": (
-                "This certificate summarizes a self-maintained evidence chain. "
-                "It does not establish identity, authorship, ownership, originality, "
-                "legal compliance, or third-party certification."
-            ),
-        }
-
+        return certificate_from_events(
+            self.events(), public_project_name=public_project_name, claims=claims
+        )
