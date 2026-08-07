@@ -1,155 +1,332 @@
 # Publishing Assurance Toolkit
 
-Publishing Assurance Toolkit (`pubassure`) is a local-first, vendor-neutral
-toolkit for two related jobs:
+> Open infrastructure for the book publishing community to observe, document,
+> and evaluate generative-AI workflows—without surrendering manuscripts,
+> judgment, or craft.
 
-1. recording tamper-evident provenance for human and machine contributions to
-   expressive works; and
-2. evaluating generative publishing systems against portable challenges.
+![An open book connected to a provenance chain and evaluation marks](docs/assets/hero/publishing-assurance-hero.png)
 
-The toolkit is designed for authors, publishers, researchers, and software
-vendors who want to produce inspectable evidence about how a work was made and
-how a system performed. It does not decide authorship, copyright ownership,
-originality, safety, or legal compliance.
+Publishing Assurance Toolkit (`pubassure`) gives authors, publishers,
+researchers, and software builders a common set of building blocks for two jobs:
 
-## Design principles
+1. **Provenance assurance** — record inspectable evidence about human and machine
+   contributions to an expressive work.
+2. **Generative-system evaluation** — test publishing systems against portable,
+   reproducible challenges and report what happened under declared conditions.
 
-- **Local first:** manuscripts and evaluation artifacts remain on the user's
-  machine unless the user deliberately publishes them.
-- **System neutral:** adapters can wrap a command-line tool, hosted service,
-  workflow engine, or manual process.
-- **Evidence over claims:** reports bind claims to exact artifact hashes and
-  disclose which checks were automated, human-rated, or not run.
-- **Human expression is first-class:** instructions, selections, edits, and
-  approvals can be recorded as distinct contributions without pretending that
-  a hash proves their legal significance.
-- **Reproducible challenges:** challenge inputs, scoring rules, system identity,
-  outputs, and software versions travel together.
-- **Privacy by default:** actor identifiers may be pseudonymous; raw prompts and
-  unpublished works are not embedded in public certificates.
+The aim is not to pronounce whether a book is “AI-generated.” That framing is
+too blunt for real editorial work. The aim is to help the publishing community
+build better instruments: tools that can preserve human choices, monitor system
+behavior, compare declared performance, and support more informed editorial
+judgment.
 
-## The two pillars
+**Project status:** alpha reference implementation. Schemas and protocols may
+change before 1.0.
 
-### Provenance and human-contribution assurance
+## Why this exists
 
-`pubassure provenance` maintains an append-only hash chain and a
-content-addressed artifact store. Events cover source capture, model
-interactions, human instructions, selections, edits, approvals, evaluations,
-and corrections. A public certificate summarizes the chain head and selected
-claims while keeping private event details local.
+Generative systems are entering workflows that already contain many forms of
+human expression: commissioning, research, prompting, selection, revision,
+fact-checking, design, approval, and accountability. A useful assurance layer
+must represent that work without reducing it to a single “human percentage.”
 
-### Generative publishing evaluation
+At the same time, publishers need practical ways to ask whether a system can do
+a particular publishing job—and to see the basis for the answer. A score without
+the challenge, inputs, execution conditions, checks, and disclosures is hard to
+interpret and harder to reproduce.
 
-A challenge is a JSON document declaring a task, inputs, and deterministic
-scoring rules. A submission is a JSON document describing a system and its
-outputs. The initial task families are:
+`pubassure` brings those needs into one vendor-neutral toolkit:
 
-- **generation:** create a book or book component from a specification;
-- **classification:** assign publishing-relevant labels to supplied items; and
-- **repair:** correct a deliberately damaged text or media artifact.
+- a local, append-only provenance ledger;
+- first-class records for human instructions, selections, edits, and approvals;
+- privacy-conscious public certificates;
+- portable challenge and submission formats;
+- deterministic checks plus separately disclosed human ratings;
+- JSON and standalone HTML reports;
+- adapters for publishing systems; and
+- hosted MCP, portable agent-skill, Python, and CLI interfaces.
 
-The runner produces machine-readable JSON and a standalone HTML report. Human
-ratings can be added as disclosed observations; they are never silently mixed
-with deterministic measurements.
+## What it looks like
+
+### Discover public challenges through MCP
+
+The hosted, stateless MCP service exposes evaluator-safe challenges and tools at
+`https://bigfivekiller.online/mcp`.
+
+![Public MCP challenge catalog with generation, classification, and repair tasks](docs/assets/screenshots/mcp-challenge-catalog.png)
+
+### Produce reports that disclose their basis
+
+Reports identify the challenge, system, execution mode, scoring method,
+disclosures, and interpretation limits. Deterministic measurements and human
+observations remain distinguishable.
+
+![Evaluation report showing a deterministic score, checks, and disclosure](docs/assets/screenshots/evaluation-report.png)
+
+### Preserve human expressive contributions
+
+The provenance protocol records model interactions alongside human
+instructions, selections, edits, and approvals. Public certificates can
+summarize a chain without publishing raw prompts or manuscripts.
+
+![Provenance timeline showing human and model events plus a verified public certificate](docs/assets/screenshots/provenance-certificate.png)
+
+The screenshots are generated from the bundled examples and documentation
+views in [`docs/demo`](docs/demo). They use only synthetic or public sample data.
+
+## Components
+
+| Component | What it does | What it produces |
+|---|---|---|
+| **Provenance ledger** | Stores project events in an append-only SHA-256 hash chain and keeps artifacts in a content-addressed local store. | Canonical JSONL events and artifact descriptors. |
+| **Human contribution records** | Represents instructions, selections, edits, and approvals as distinct, attributable events with exact contribution artifacts and stated effects. | Inspectable evidence of editorial intervention and decision-making. |
+| **Public certificates** | Summarizes event counts, selected claims, and the verified chain head while keeping private details local. | Portable JSON certificate with explicit limitations. |
+| **Challenge registry** | Loads and validates portable generation, classification, and repair tasks. | Public challenge catalog and evaluator-safe task inputs. |
+| **Evaluation runner** | Invokes an adapter or scores an existing submission against declared checks. | Reproducible result object with per-check observations. |
+| **Reporting** | Separates deterministic checks from disclosed human ratings and adds interpretation limits. | Machine-readable JSON and dependency-free HTML reports. |
+| **Adapter boundary** | Connects an existing publishing system without requiring it to adopt this package internally. | A standard `submission.json` plus referenced artifacts. |
+| **Release audit** | Searches a candidate release for common secrets, personal paths, private business terms, and unsafe artifacts. | A blocking privacy/release report. |
 
 ## Three ways to use it
 
 ### 1. Hosted MCP server
 
-Connect an MCP client to:
+Use the public service for challenge discovery, public inline evaluation, and
+verification of public or redacted provenance chains:
 
 ```text
 https://bigfivekiller.online/mcp
 ```
 
-The hosted service lists public challenges, returns evaluator-safe task inputs,
-scores inline public submissions, and verifies public or redacted provenance
-chains. It is stateless and retains no artifacts. Confidential work should stay
-local because nonretention does not make network transmission confidential.
-
-Claude Code configuration:
+Example Claude Code configuration:
 
 ```bash
 claude mcp add --transport http publishing-assurance https://bigfivekiller.online/mcp
 ```
 
-The repository also contains `.mcp.json`, `gemini-extension.json`, and Codex
-skill metadata.
+The repository also includes `.mcp.json` and Gemini extension metadata. The
+hosted service is stateless and retains no submitted artifacts, but network
+transmission is still network transmission: **keep confidential manuscripts on
+the local code path**.
 
-### 2. Portable agent skill
+Available MCP tools:
 
-One canonical skill works across Codex, Claude, and Gemini:
+- `publishing_assurance_info`
+- `list_publishing_challenges`
+- `get_publishing_challenge`
+- `evaluate_publishing_submission`
+- `verify_provenance_chain`
+
+See [`docs/hosted-mcp.md`](docs/hosted-mcp.md).
+
+### 2. Portable Codex, Claude, or Gemini skill
+
+Install one canonical skill into the agent environment you already use:
 
 ```bash
-python scripts/install_agent_skill.py codex
-python scripts/install_agent_skill.py claude
-python scripts/install_agent_skill.py gemini --scope project
+uv run python scripts/install_agent_skill.py codex
+uv run python scripts/install_agent_skill.py claude
+uv run python scripts/install_agent_skill.py gemini --scope project
 ```
 
-Gemini CLI can install the repository as an extension, which bundles both the
-skill and hosted MCP configuration.
+The skill teaches the agent when to use hosted public tools and when to keep
+work local. Gemini CLI users can also install the repository as an extension,
+bundling the skill and hosted MCP configuration.
 
-### 3. Code and CLI
+### 3. Python or CLI
 
-Install the Python package and use `ChallengeRegistry`, `ProvenanceLedger`, the
-evaluation API, or the `pubassure` CLI directly. This is the preferred interface
-for unpublished or confidential material.
+Use the package directly for confidential projects, automated pipelines, custom
+challenges, or product integration:
 
 ```python
 from pubassure import ChallengeRegistry, ProvenanceLedger
 
 registry = ChallengeRegistry("challenges")
-print(registry.list_public())
+for challenge in registry.list_public():
+    print(challenge["id"], challenge["title"])
 
 ledger = ProvenanceLedger("private-ledger", "project:example")
 ```
 
-See [integration surfaces](docs/integration-surfaces.md) for complete examples.
+The CLI exposes validation, scoring, adapter execution, provenance operations,
+and release auditing. See
+[`docs/integration-surfaces.md`](docs/integration-surfaces.md) for complete
+examples.
+
+## How the pieces fit
+
+```mermaid
+flowchart LR
+    A[Author or editorial team] --> P[Publishing workflow]
+    G[Generative system] --> P
+    P --> L[Local provenance ledger]
+    P --> S[Portable submission]
+    C[Challenge registry] --> E[Evaluation runner]
+    S --> E
+    E --> R[JSON + HTML report]
+    L --> V[Public or redacted certificate]
+    R --> D[Editorial review and disclosure]
+    V --> D
+```
+
+The ledger and evaluation suite are useful independently. Together they can
+show both **how a work moved through a declared process** and **how a system
+performed on a declared task**.
 
 ## Quick start
 
-The package has no runtime dependencies.
+The core package has no runtime dependencies. Development uses `uv` and the
+locked environment in this repository.
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -e .
+git clone <repository-url>
+cd publishing-assurance-toolkit
+uv sync
 
-pubassure challenge validate challenges/generation/book-on-a-topic.json
-pubassure challenge list
-pubassure score \
+uv run pubassure challenge validate challenges/generation/book-on-a-topic.json
+uv run pubassure challenge list
+uv run pubassure score \
   --challenge challenges/classification/genre-mini.json \
   --submission examples/submissions/genre-mini.json \
   --output runs/genre-mini
 ```
 
-To connect a publishing system, implement a command that accepts these
-arguments:
+Open `runs/genre-mini/report.html` to inspect the standalone report.
+
+## Connect any publishing system
+
+An adapter is simply a command that receives a request path and output
+directory:
 
 ```text
 your-adapter --request /path/to/request.json --output /path/to/output-directory
 ```
 
-It must write `submission.json` in the output directory. Then run:
+It writes `submission.json` and any referenced artifacts. Then the runner scores
+the result:
 
 ```bash
-pubassure run \
+uv run pubassure run \
   --challenge challenges/generation/book-on-a-topic.json \
   --adapter "your-adapter" \
   --output runs/my-system
 ```
 
-See [the adapter contract](docs/adapter-contract.md), [architecture](docs/architecture.md),
-[integration surfaces](docs/integration-surfaces.md), and [limitations](docs/limitations.md).
+The adapter may wrap a desktop application, command-line tool, hosted API,
+workflow engine, or supervised manual process. See
+[`docs/adapter-contract.md`](docs/adapter-contract.md).
 
-## Project status
+## Bundled challenge families
 
-This is an alpha reference implementation. The event protocol and challenge
-schema will change before 1.0. A report is evidence about a declared test under
-declared conditions, not a certification of overall system quality.
+### Generation
+
+Generate a short nonfiction book from a topic brief. The reference challenge
+checks artifact presence, minimum substance, required structure, and obvious
+placeholders. It also names separate human-rating dimensions such as factual
+support, structural coherence, editorial usefulness, and voice consistency.
+
+### Classification
+
+Classify short descriptions using declared labels. The compact sample is useful
+for testing system adapters and reproducibility end to end.
+
+### Repair
+
+Repair a deliberately damaged OCR passage. The challenge asserts specified
+repairs and checks that known defects are absent without inviting unbounded
+rewriting.
+
+These are seeds, not a claim of complete coverage. Community contributions can
+add tasks for metadata quality, accessibility, citation integrity, indexing,
+layout repair, image-description quality, editorial consistency, and other
+publishing concerns.
+
+## Trust model and limits
+
+This project favors inspectable evidence over expansive claims.
+
+- A hash can reveal later alteration; it does not prove who controlled a key or
+  establish legal identity.
+- A recorded event can document a declared contribution; it does not decide
+  authorship, copyright ownership, or originality.
+- A challenge report measures only the checks named by that challenge under the
+  stated conditions.
+- A human rating is an attributed observation, not hidden ground truth.
+- A self-maintained certificate is not third-party certification.
+- No module is an “AI detector.”
+
+For the complete boundary, read [`docs/limitations.md`](docs/limitations.md).
+
+## Privacy and release safety
+
+Privacy is the default architectural posture:
+
+- unpublished artifacts stay local unless a user deliberately transmits them;
+- actors may use pseudonymous identifiers;
+- public certificates need not contain raw prompts or manuscripts;
+- the hosted MCP accepts only public or intentionally redacted material; and
+- the release audit checks for common credentials, personal paths, private terms,
+  and unsafe files before publication.
+
+Run the audit before publishing a fork or release:
+
+```bash
+uv run pubassure audit-release .
+```
+
+See [`docs/privacy-and-release.md`](docs/privacy-and-release.md) and
+[`SECURITY.md`](SECURITY.md).
+
+## For the publishing community
+
+This repository is intended as shared infrastructure, not a finished policy
+answer. Useful contributions include:
+
+- new challenges grounded in real publishing tasks;
+- scorer implementations with clear measurement limits;
+- adapters for publishing and editorial systems;
+- better reporting and accessible output formats;
+- threat-model and privacy review;
+- interoperability work with provenance and content-credential standards; and
+- documentation from authors, editors, designers, production specialists,
+  researchers, and publishers.
+
+Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), the
+[`architecture`](docs/architecture.md), and the [`roadmap`](docs/roadmap.md).
+
+## Development
+
+```bash
+uv sync
+uv run python -m unittest discover -s tests -v
+uv run pubassure audit-release .
+```
+
+The project deliberately keeps the core small and dependency-free. New
+dependencies should earn their place and remain pinned.
+
+## Share the project
+
+An eight-slide, square-format social carousel is included for introducing the
+project to publishing audiences.
+
+![Contact sheet of the eight-slide Publishing Assurance Toolkit social carousel](docs/social/carousel-contact-sheet.png)
+
+- [Editable PowerPoint deck](docs/social/publishing-assurance-carousel.pptx)
+- [1080 × 1080 posting images](docs/social/carousel)
+- [Suggested post copy and accessibility text](docs/social/README.md)
+
+## Documentation map
+
+- [Architecture](docs/architecture.md)
+- [Integration surfaces](docs/integration-surfaces.md)
+- [Hosted MCP](docs/hosted-mcp.md)
+- [Adapter contract](docs/adapter-contract.md)
+- [Metrics](docs/metrics.md)
+- [Privacy and release safety](docs/privacy-and-release.md)
+- [Limitations](docs/limitations.md)
+- [Roadmap](docs/roadmap.md)
 
 ## License
 
-Apache-2.0 is the proposed license. The repository currently contains a
-short-form notice; insert the complete official license text before public
-release.
+Apache License 2.0. See [`LICENSE`](LICENSE).

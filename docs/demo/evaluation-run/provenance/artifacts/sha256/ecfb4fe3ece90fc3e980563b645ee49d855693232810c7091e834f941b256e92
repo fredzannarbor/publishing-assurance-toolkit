@@ -1,0 +1,49 @@
+{
+  "report_version": "pubassure-report/1.0-draft",
+  "generated_at": "2026-08-07T23:20:59Z",
+  "challenge": {
+    "id": "classification.genre-mini.v1",
+    "title": "Classify short book descriptions by broad genre",
+    "task_type": "classification"
+  },
+  "system": {
+    "name": "Example rules-based classifier",
+    "version": "1.0"
+  },
+  "execution": {
+    "mode": "example",
+    "network_access": "none"
+  },
+  "score": {
+    "points_awarded": 100,
+    "points_available": 100,
+    "basis_points": 10000
+  },
+  "verdict": "pass",
+  "checks": [
+    {
+      "id": "genre-accuracy",
+      "type": "exact_match_accuracy",
+      "status": "pass",
+      "points_awarded": 100,
+      "points_available": 100,
+      "measurement_mode": "deterministic",
+      "observations": {
+        "correct": 6,
+        "total": 6,
+        "accuracy_basis_points": 10000,
+        "minimum_basis_points": 10000
+      }
+    }
+  ],
+  "artifact_sha256": {},
+  "human_ratings": [],
+  "disclosures": [
+    "This bundled submission is a format example, not an independent benchmark result."
+  ],
+  "limitations": [
+    "This is a self-run evaluation under declared conditions.",
+    "Deterministic checks measure only the properties stated in the challenge.",
+    "Human ratings, when present, are disclosed observations rather than ground truth."
+  ]
+}

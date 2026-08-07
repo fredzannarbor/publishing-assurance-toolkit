@@ -1,0 +1,15 @@
+{
+  "certificate_version": "pubassure-certificate/1.0-draft",
+  "project_name": "Evaluation: Classify short book descriptions by broad genre",
+  "project_id": "evaluation:classification.genre-mini.v1",
+  "event_count": 1,
+  "event_type_counts": {
+    "evaluation.recorded": 1
+  },
+  "chain_head": "707f4da3a17aa0e34f63d9fc56c1122704ad8e95e28b9919d36d72dc7ab3b5f4",
+  "claims": [
+    "The report bytes are bound to the recorded chain head."
+  ],
+  "generated_at": "2026-08-07T23:20:59.812Z",
+  "disclaimer": "This certificate summarizes a self-maintained evidence chain. It does not establish identity, authorship, ownership, originality, legal compliance, or third-party certification."
+}
