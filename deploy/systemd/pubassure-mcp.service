@@ -10,7 +10,7 @@ Group=www-data
 WorkingDirectory=/opt/publishing-assurance-toolkit
 Environment=PUBASSURE_ALLOWED_HOSTS=bigfivekiller.online,localhost,127.0.0.1
 Environment=PUBASSURE_CHALLENGE_DIR=/opt/publishing-assurance-toolkit/challenges
-ExecStart=/opt/publishing-assurance-toolkit/.venv/bin/pubassure-mcp --host 0.0.0.0 --port 8522
+ExecStart=/opt/publishing-assurance-toolkit/.venv/bin/pubassure-mcp --host 0.0.0.0 --port 8522 --path /mcp/pubassure
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
@@ -21,4 +21,3 @@ ReadOnlyPaths=/opt/publishing-assurance-toolkit
 
 [Install]
 WantedBy=multi-user.target
-

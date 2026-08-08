@@ -59,7 +59,7 @@ def call(endpoint: str, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--endpoint", default="https://bigfivekiller.online/mcp"
+        "--endpoint", default="https://bigfivekiller.online/mcp/pubassure"
     )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("info")
@@ -106,4 +106,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

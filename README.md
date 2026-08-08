@@ -51,7 +51,7 @@ interpret and harder to reproduce.
 ### Discover public challenges through MCP
 
 The hosted, stateless MCP service exposes evaluator-safe challenges and tools at
-`https://bigfivekiller.online/mcp`.
+`https://bigfivekiller.online/mcp/pubassure`.
 
 ![Public MCP challenge catalog with generation, classification, and repair tasks](docs/assets/screenshots/mcp-challenge-catalog.png)
 
@@ -95,13 +95,13 @@ Use the public service for challenge discovery, public inline evaluation, and
 verification of public or redacted provenance chains:
 
 ```text
-https://bigfivekiller.online/mcp
+https://bigfivekiller.online/mcp/pubassure
 ```
 
 Example Claude Code configuration:
 
 ```bash
-claude mcp add --transport http publishing-assurance https://bigfivekiller.online/mcp
+claude mcp add --transport http publishing-assurance https://bigfivekiller.online/mcp/pubassure
 ```
 
 The repository also includes `.mcp.json` and Gemini extension metadata. The

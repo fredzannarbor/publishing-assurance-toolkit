@@ -31,7 +31,7 @@ local.
 The project is an alpha reference implementation, and contributions from across
 the book community are welcome.
 
-Public MCP: `https://bigfivekiller.online/mcp`
+Public MCP: `https://bigfivekiller.online/mcp/pubassure`
 
 ## Accessibility
 

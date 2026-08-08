@@ -2,8 +2,7 @@
   "mcpServers": {
     "publishing-assurance": {
       "type": "http",
-      "url": "https://bigfivekiller.online/mcp"
+      "url": "https://bigfivekiller.online/mcp/pubassure"
     }
   }
 }
-

@@ -6,7 +6,7 @@ a result.
 
 ## Hosted MCP
 
-Endpoint: `https://bigfivekiller.online/mcp`
+Endpoint: `https://bigfivekiller.online/mcp/pubassure`
 
 Use hosted MCP for discovery, demonstrations, public benchmark inputs, and
 nonconfidential self-reports. The tools are read-only and stateless. Inline
@@ -76,4 +76,3 @@ pubassure challenge show repair.ocr-mini.v1
 pubassure score --challenge challenge.json --submission submission.json --output run
 pubassure provenance verify --ledger private-ledger --project-id project:book-001
 ```
-

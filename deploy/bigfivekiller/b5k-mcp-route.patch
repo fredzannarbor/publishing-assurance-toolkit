@@ -51,7 +51,7 @@
  
      path = request.path
  
-+    if path == "/mcp":
++    if path == "/mcp/pubassure":
 +        return await proxy_pubassure_mcp(request)
 +
      # Static file routes

@@ -8,5 +8,4 @@ dependencies:
       value: "publishing-assurance"
       description: "Public publishing challenges and privacy-safe evaluation tools"
       transport: "streamable_http"
-      url: "https://bigfivekiller.online/mcp"
-
+      url: "https://bigfivekiller.online/mcp/pubassure"

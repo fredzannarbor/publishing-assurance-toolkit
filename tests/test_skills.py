@@ -19,7 +19,7 @@ class SkillDistributionTests(unittest.TestCase):
         self.assertNotIn("TODO", content)
 
     def test_vendor_manifests_target_same_mcp_endpoint(self) -> None:
-        endpoint = "https://bigfivekiller.online/mcp"
+        endpoint = "https://bigfivekiller.online/mcp/pubassure"
         gemini = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))
         claude = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
         openai = (ROOT / "skills/publishing-assurance/agents/openai.yaml").read_text(

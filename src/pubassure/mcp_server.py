@@ -274,7 +274,10 @@ def _allowed_hosts() -> set[str]:
     return {item.strip().casefold() for item in configured.split(",") if item.strip()}
 
 
-def make_handler(application: MCPApplication, mcp_path: str = "/mcp") -> type[BaseHTTPRequestHandler]:
+def make_handler(
+    application: MCPApplication,
+    mcp_path: str = "/mcp/pubassure",
+) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         server_version = "pubassure-mcp"
 
@@ -360,7 +363,7 @@ def serve(
     port: int = 8522,
     *,
     challenge_dir: Path | str | None = None,
-    mcp_path: str = "/mcp",
+    mcp_path: str = "/mcp/pubassure",
 ) -> None:
     application = MCPApplication(challenge_dir)
     server = ThreadingHTTPServer((host, port), make_handler(application, mcp_path))
@@ -373,7 +376,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--host", default=os.environ.get("PUBASSURE_HOST", "0.0.0.0"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("PUBASSURE_PORT", "8522")))
     parser.add_argument("--challenge-dir", type=Path)
-    parser.add_argument("--path", default=os.environ.get("PUBASSURE_MCP_PATH", "/mcp"))
+    parser.add_argument(
+        "--path",
+        default=os.environ.get("PUBASSURE_MCP_PATH", "/mcp/pubassure"),
+    )
     args = parser.parse_args(argv)
     serve(args.host, args.port, challenge_dir=args.challenge_dir, mcp_path=args.path)
     return 0

@@ -121,7 +121,7 @@ class MCPHTTPTests(unittest.TestCase):
             wire_headers = {key.title(): value for key, value in headers.items()}
             wire_headers["Content-Type"] = "application/json"
             request = Request(
-                base + "/mcp",
+                base + "/mcp/pubassure",
                 data=json.dumps(body).encode("utf-8"),
                 headers=wire_headers,
                 method="POST",
@@ -138,4 +138,3 @@ class MCPHTTPTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

@@ -1,6 +1,6 @@
 # MCP tools
 
-Endpoint: `https://bigfivekiller.online/mcp`
+Endpoint: `https://bigfivekiller.online/mcp/pubassure`
 
 ## Tools
 
@@ -26,4 +26,3 @@ Endpoint: `https://bigfivekiller.online/mcp`
 The hosted service is stateless and does not retain submissions, but network
 operators may still observe transport metadata. Do not equate nonretention with
 confidentiality.
-
