@@ -80,6 +80,10 @@ summarize a chain without publishing raw prompts or manuscripts.
 
 ![Provenance timeline showing human and model events plus a verified public certificate](docs/assets/screenshots/provenance-certificate.png)
 
+Inspect the [full de-attributed example provenance log](https://bigfivekiller.online/data/pubassure/community-demo/events.jsonl).
+It contains five canonical, hash-chained events with synthetic content and
+pseudonymous actor identifiers; it contains no personal or business data.
+
 The screenshots are generated from the bundled examples and documentation
 views in [`docs/demo`](docs/demo). They use only synthetic or public sample data.
 

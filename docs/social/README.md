@@ -9,7 +9,7 @@ The eight-slide carousel is available in two formats:
 
 1. See how generative publishing gets made—and how it performs.
 2. A book is a chain of choices.
-3. Record the craft, not just the machine.
+3. Record the craft, not just the final product.
 4. A score should show its work.
 5. One assurance layer. Three entry points.
 6. Test the jobs publishing systems actually do.
@@ -32,6 +32,9 @@ The project is an alpha reference implementation, and contributions from across
 the book community are welcome.
 
 Public MCP: `https://bigfivekiller.online/mcp/pubassure`
+
+De-attributed full provenance log:
+`https://bigfivekiller.online/data/pubassure/community-demo/events.jsonl`
 
 ## Accessibility
 

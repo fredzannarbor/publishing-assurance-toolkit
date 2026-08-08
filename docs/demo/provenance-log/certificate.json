@@ -1,0 +1,20 @@
+{
+  "certificate_version": "pubassure-certificate/1.0-draft",
+  "project_name": "Publishing assurance community demonstration",
+  "project_id": "community-demo",
+  "event_count": 5,
+  "event_type_counts": {
+    "human.instruction": 1,
+    "model.interaction": 1,
+    "human.selection": 1,
+    "human.edit": 1,
+    "human.approval": 1
+  },
+  "chain_head": "ea06307620d46e7303a116112ef97669c549f537960e831ffffa7d5a107f35a7",
+  "claims": [
+    "The linked public log contains five canonical, hash-chained events.",
+    "Actor identifiers are pseudonymous and no personal or business data is included."
+  ],
+  "generated_at": "2026-08-08T00:09:41.992Z",
+  "disclaimer": "This certificate summarizes a self-maintained evidence chain. It does not establish identity, authorship, ownership, originality, legal compliance, or third-party certification."
+}
