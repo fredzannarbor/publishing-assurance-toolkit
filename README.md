@@ -35,6 +35,15 @@ a particular publishing job—and to see the basis for the answer. A score witho
 the challenge, inputs, execution conditions, checks, and disclosures is hard to
 interpret and harder to reproduce.
 
+This toolkit is a practical response to the gaps documented in Fred Zimmerman's
+trade-coverage study,
+[*Copyright Is the Headline; Capability Is the Blind Spot: AI Technology in the
+Book-Publishing Trade Press, November 2025–August 2026*](https://arxiv.org/abs/2608.00964).
+The paper calls task-specific evaluation “publishing's missing instrument panel”
+and argues that provenance should move upstream into publishing workflows. The
+evaluation suite and provenance ledger implement those two recommendations as
+open, reusable infrastructure.
+
 `pubassure` brings those needs into one vendor-neutral toolkit:
 
 - a local, append-only provenance ledger;
